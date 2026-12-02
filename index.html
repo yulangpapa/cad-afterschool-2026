@@ -12,7 +12,7 @@
   rules_version = '2';
   service cloud.firestore {
     match /databases/{database}/documents {
-      function isTeacher() { return request.auth != null && request.auth.token.email == 'teacher@cad-help-desk.app'; }
+      function isTeacher() { return request.auth != null && request.auth.token.email == '[EMAIL]'; }
       match /app/{doc} {
         allow read: if doc != 'grades' || isTeacher();   // 평가(grades)는 교사만 읽을 수 있어요
         allow write: if isTeacher();                       // 폴더·영상·명단·모범답안 이미지 등은 교사만 수정
@@ -523,7 +523,7 @@ const firebaseConfig={apiKey:"AIzaSyDkLpB1mbIpmeQDUmydFoVeHbFh3wJlKCE",authDomai
   폴더 = {id, n:이름, c:[하위 폴더...], p:[영상...]}   영상 = {id, n:제목, s:YouTube ID, m:메모}
 */
 const WANT_T=new URLSearchParams(location.search).get('mode')==='teacher';
-const TEACHER_EMAIL='teacher@cad-help-desk.app'; // Firebase Authentication에 이 이메일로 교사 사용자를 추가해 주세요
+const TEACHER_EMAIL='[EMAIL]'; // Firebase Authentication에 이 이메일로 교사 사용자를 추가해 주세요
 let teacher=false;
 const $=s=>document.querySelector(s);
 const fbApp=initializeApp(firebaseConfig),fs=getFirestore(fbApp),auth=getAuth(fbApp);
